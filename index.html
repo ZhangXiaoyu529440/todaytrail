@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="迹日" />
+    <title>迹日 TodayTrail</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">TodayTrail</p>
+          <h1>今天去了哪里</h1>
+        </div>
+        <button class="icon-button" id="clearButton" type="button" title="清空数据" aria-label="清空数据">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 21a2 2 0 0 1-2-2V7h14v12a2 2 0 0 1-2 2H7ZM9 3h6l1 2h4v2H4V5h4l1-2Zm0 6v9h2V9H9Zm4 0v9h2V9h-2Z" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="record-panel">
+        <div>
+          <p id="recordState">等待记录</p>
+          <strong id="todayDate">--</strong>
+        </div>
+        <div class="button-row">
+          <button class="primary-button" id="startButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z" />
+            </svg>
+            开始
+          </button>
+          <button class="ghost-button" id="stopButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h10v10H7z" />
+            </svg>
+            暂停
+          </button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="行程概览">
+        <article>
+          <span>定位点</span>
+          <strong id="pointCount">0</strong>
+        </article>
+        <article>
+          <span>停留点</span>
+          <strong id="stopCount">0</strong>
+        </article>
+        <article>
+          <span>移动距离</span>
+          <strong id="distanceCount">0 km</strong>
+        </article>
+      </section>
+
+      <section class="map-panel" aria-label="路线图">
+        <svg id="routeMap" viewBox="0 0 720 520" role="img" aria-label="今日路线">
+          <rect width="720" height="520" rx="16" />
+          <path id="routePath" d="" />
+          <g id="stopMarkers"></g>
+        </svg>
+        <div class="map-footer">
+          <span id="firstPoint">暂无起点</span>
+          <span id="lastPoint">暂无终点</span>
+        </div>
+      </section>
+
+      <section class="tools-panel">
+        <input id="gpxInput" type="file" accept=".gpx,application/gpx+xml,text/xml,application/xml" hidden />
+        <button class="tool-button" id="importButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v10m0 0 4-4m-4 4-4-4M5 15v4h14v-4" />
+          </svg>
+          导入 GPX
+        </button>
+        <button class="tool-button" id="posterButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3h14v18H5V3Zm3 4h8v2H8V7Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z" />
+          </svg>
+          生成图片
+        </button>
+        <button class="tool-button" id="videoButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h11a2 2 0 0 1 2 2v1l3-2v10l-3-2v1a2 2 0 0 1-2 2H4V6Z" />
+          </svg>
+          生成视频
+        </button>
+      </section>
+
+      <section class="timeline-panel">
+        <div class="section-title">
+          <h2>停留时间线</h2>
+          <button id="demoButton" type="button">载入示例</button>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="tips-panel">
+        <h2>无 Mac 使用方式</h2>
+        <p>直接用 Safari 打开这个网页，可以前台记录定位。若要全天后台记录，建议用 iPhone 上的 GPS 记录 App 导出 GPX，再回到这里导入生成图片和视频。</p>
+      </section>
+
+      <canvas id="posterCanvas" width="1080" height="1920" hidden></canvas>
+      <canvas id="videoCanvas" width="1080" height="1920" hidden></canvas>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
